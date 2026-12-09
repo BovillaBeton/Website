@@ -2256,3 +2256,22 @@ ul {
         grid-row: auto;
     }
 }
+.service-features li {
+    align-items: flex-start;
+}
+
+.service-features li::before {
+    flex-shrink: 0;
+    margin-top: 0.5em;
+}
+.hero-stats .stat {
+    text-align: center;
+}
+.info-link {
+    color: inherit;
+    transition: color 0.2s ease;
+}
+
+.info-link:hover {
+    color: var(--accent);
+}
