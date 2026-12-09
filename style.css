@@ -2275,3 +2275,7 @@ ul {
 .info-link:hover {
     color: var(--accent);
 }
+
+.service-features li {
+    text-align: left;
+}
