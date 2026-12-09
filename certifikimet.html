@@ -1,236 +1,552 @@
-
 <!DOCTYPE html>
 <html lang="sq">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Certifikimet - Bovilla Beton</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" type="image/png" href="logo-transparent.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-    .back-btn {
-    display: inline-block;
+:root {
+    --bg: #121212;
+    --fg: #f2f2f2;
+    --muted: #a3a3a3;
+    --line: rgba(255, 255, 255, 0.1);
+    --accent: #e68a00;
+    --radius: 0.5rem;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    color: var(--fg);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ===== Header ===== */
+.top {
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.top .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 5rem;
+}
+
+.top img { height: 56px; width: auto; }
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #141414;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover { color: var(--accent); }
+
+/* ===== Hero ===== */
+.hero {
+    padding: 5rem 0 4rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    max-width: 14ch;
+    margin-bottom: 1.5rem;
+}
+
+.hero h1::after {
+    content: "";
+    display: block;
+    width: 4rem;
+    height: 4px;
+    background: var(--accent);
+    margin-top: 1.5rem;
+}
+
+.hero p {
+    max-width: 38rem;
+    color: var(--muted);
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+}
+
+.jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+}
+
+.jump a {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    color: var(--fg);
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.jump a:hover { border-color: var(--accent); color: var(--accent); }
+
+.jump a.main {
+    border-color: rgba(230, 138, 0, 0.5);
+    color: var(--accent);
+    font-weight: 500;
+}
+
+/* ===== ISO (certifikimi kryesor) ===== */
+.iso {
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 1rem;
+}
+
+.iso-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+    padding: 2.5rem;
+    background: rgba(230, 138, 0, 0.06);
+    border: 1px solid rgba(230, 138, 0, 0.35);
+    border-left: 6px solid var(--accent);
+    border-radius: 0.75rem;
+}
+
+.iso-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+    padding: 1.5rem 2rem;
+    border: 1px solid rgba(230, 138, 0, 0.5);
+    border-radius: 0.625rem;
+    color: var(--accent);
+}
+
+.iso-badge svg {
+    width: 3rem;
+    height: 3rem;
+}
+
+.iso-badge strong {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--fg);
+}
+
+.iso-badge span {
+    font-size: 0.8125rem;
+    color: var(--muted);
+}
+
+.iso-text h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+}
+
+.iso-text p {
+    color: #d0d0d0;
+    font-size: 1.0625rem;
+    max-width: 36rem;
+}
+
+/* ===== Grupet ===== */
+.group {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 3rem;
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 1rem;
+}
+
+.group-head {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+}
+
+.group-head h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 0.625rem;
+}
+
+.group-head p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+/* ===== Certifikimet ===== */
+.cert {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.cert:first-child { border-top: 0; padding-top: 0; }
+.cert:last-child { padding-bottom: 0; }
+
+.cert svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--accent);
+    margin-top: 0.125rem;
+}
+
+.cert h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 0.375rem;
+}
+
+.cert p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    max-width: 38rem;
+}
+
+/* ===== Dokumentet ===== */
+.docs {
+    padding: 3.5rem 0 4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.docs h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.375rem;
+}
+
+.docs p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    max-width: 32rem;
+}
+
+.docs a.mail { color: var(--accent); font-weight: 500; }
+.docs a.mail:hover { text-decoration: underline; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
     padding: 0.75rem 1.5rem;
     background: var(--accent);
     color: #fff;
-    font-weight: 600;
-    border-radius: var(--radius);
-    text-decoration: none;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-}
-.back-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-}
-
-:root {
-    --background: #1a1a1a;
-    --foreground: #f5f5f5;
-    --accent: #e68a00;
-    --card-radius: 1rem;
-    --card-shadow: 0 15px 35px rgba(0,0,0,0.5);
-}
-
-/* ===== Base ===== */
-body {
-    margin: 0;
-    font-family: 'Inter', sans-serif;
-    background: var(--background);
-    color: var(--foreground);
-    line-height: 1.6;
-    overflow-x: hidden;
-}
-.container { max-width: 1200px; margin: 0 auto; padding: 3rem 1rem; position: relative; z-index: 1; }
-
-/* ===== Background Waves / Concrete ===== */
-body::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: url('https://www.transparenttextures.com/patterns/concrete-wall.png') repeat;
-    opacity: 0.05;
-    z-index: 0;
-}
-.wave {
-    position: absolute;
-    width: 200%;
-    height: 200%;
-    background: rgba(230,138,0,0.05);
-    top: -50%; left: -50%;
-    border-radius: 35%;
-    animation: waveAnim 25s linear infinite;
-    z-index: 0;
-}
-.wave:nth-child(2){animation-delay: -12s; background: rgba(230,138,0,0.08);}
-@keyframes waveAnim{
-    0%{transform: rotate(0deg) translateX(0);}
-    50%{transform: rotate(180deg) translateX(50px);}
-    100%{transform: rotate(360deg) translateX(0);}
-}
-
-/* ===== Hero ===== */
-.hero { text-align: center; margin-bottom: 4rem; position: relative; z-index: 1; }
-.hero h1 { font-family: 'Oswald', sans-serif; font-size: 3rem; color: var(--accent); margin-bottom: 0.5rem; }
-.hero p { font-size: 1.2rem; color: #ccc; max-width: 700px; margin: 0 auto; }
-
-/* ===== Sections ===== */
-.section {
-    margin-bottom: 4rem;
-    position: relative;
-    z-index: 1;
-}
-.section h2 {
-    font-family: 'Oswald', sans-serif;
-    font-size: 2rem;
-    color: var(--accent);
-    margin-bottom: 2rem;
-    border-left: 5px solid var(--accent);
-    padding-left: 1rem;
-}
-
-/* ===== Cards ===== */
-.cert-card {
-    background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
-    border-radius: var(--card-radius);
-    padding: 1.8rem 2rem;
-    box-shadow: 0 0 25px rgba(230,138,0,0.3), var(--card-shadow);
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: flex-start;
-    gap: 1.5rem;
-    transition: transform 0.5s ease, box-shadow 0.5s ease, background 0.5s ease;
-}
-.cert-card:hover {
-    transform: translateY(-10px) scale(1.02);
-    box-shadow: 0 0 45px rgba(230,138,0,0.7), 0 25px 55px rgba(0,0,0,0.5);
-    background: linear-gradient(145deg, #333, #1a1a1a);
-}
-.cert-card i {
-    font-size: 3rem;
-    color: var(--accent);
-    flex-shrink: 0;
-}
-.cert-card-content h3 {
-    margin: 0 0 0.5rem 0;
-    color: #fff;
-}
-.cert-card-content p {
-    margin: 0;
-    color: #ccc;
-    font-size: 0.95rem;
-}
-
-/* Footer */
-footer {
-    text-align: center;
-    padding: 2rem 1rem;
-    color: #777;
     font-size: 0.875rem;
-    border-top: 1px solid #333;
-    position: relative;
-    z-index: 1;
+    font-weight: 500;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 20px -4px rgba(230, 138, 0, 0.4);
+    transition: transform 0.3s ease, opacity 0.3s ease;
 }
-footer a { color: var(--accent); text-decoration: none; }
-footer a:hover { text-decoration: underline; }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .cert-card { flex-direction: column; align-items: center; text-align: center; }
-    .cert-card i { margin-bottom: 1rem; }
+.btn:hover { opacity: 0.92; transform: translateY(-2px); }
+
+/* ===== Footer ===== */
+footer {
+    background: #0b0b0b;
+    color: rgba(250, 250, 250, 0.6);
+    font-size: 0.8125rem;
+    border-top: 1px solid var(--line);
 }
-@media (max-width: 600px) { .hero h1 { font-size: 2.25rem; } }
+
+footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
+footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+footer a { color: rgba(250, 250, 250, 0.75); transition: color 0.2s ease; }
+footer a:hover { color: var(--accent); }
+
+/* ===== Tablet / Telefon ===== */
+@media (max-width: 800px) {
+    .group {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
+        padding: 2.5rem 0;
+    }
+
+    .group-head { position: static; }
+
+    .iso { padding: 2.5rem 0; }
+
+    .iso-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        padding: 1.75rem;
+    }
+
+    .iso-badge {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+    }
+
+    .iso-badge svg { width: 2.25rem; height: 2.25rem; flex: 0 0 auto; }
+    .iso-badge strong { font-size: 1.5rem; }
+    .iso-badge div { display: flex; flex-direction: column; gap: 0.25rem; }
+}
+
+@media (max-width: 600px) {
+    .wrap { padding: 0 1rem; }
+
+    .top .wrap { height: 4rem; }
+    .top img { height: 42px; }
+    .back-link { font-size: 0.8125rem; }
+
+    .hero { padding: 3rem 0 2.5rem; }
+    .hero h1 { margin-bottom: 1.25rem; }
+    .hero h1::after { margin-top: 1.25rem; }
+    .hero p { font-size: 1rem; }
+
+    .jump { flex-wrap: nowrap; overflow-x: auto; margin: 0 -1rem; padding: 0 1rem 0.25rem; scrollbar-width: none; }
+    .jump::-webkit-scrollbar { display: none; }
+    .jump a { flex: 0 0 auto; white-space: nowrap; }
+
+    .iso-card { padding: 1.5rem 1.25rem; border-left-width: 4px; }
+    .iso-text p { font-size: 1rem; }
+
+    .cert { grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.875rem; padding: 1.25rem 0; }
+    .cert svg { width: 1.5rem; height: 1.5rem; }
+    .cert h3 { font-size: 1.0625rem; }
+
+    .docs { padding: 2.5rem 0 3rem; }
+    .docs .btn { width: 100%; justify-content: center; }
+
+    footer .wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.875rem;
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .jump a, .back-link, footer a { transition: none; }
+}
 </style>
 </head>
 <body>
 
-<div class="wave"></div>
-<div class="wave"></div>
+<!-- Ikona e përbashkët -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.5l2.4 1.7 2.9-.1 1 2.7 2.4 1.7-.9 2.8.9 2.8-2.4 1.7-1 2.7-2.9-.1L12 21.5l-2.4-1.7-2.9.1-1-2.7-2.4-1.7.9-2.8-.9-2.8 2.4-1.7 1-2.7 2.9.1L12 2.5z"/>
+        <path d="M8.5 12.2l2.3 2.3 4.7-4.9"/>
+    </symbol>
+</svg>
 
-<div class="container">
+<header class="top">
+    <div class="wrap">
+        <a href="index.html"><img src="logo-transparent.png" alt="Bovilla Beton"></a>
+        <a href="index.html" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Kthehu te faqja kryesore</span>
+        </a>
+    </div>
+</header>
+
+<main>
+
     <div class="hero">
-        <h1>Certifikimet - Bovilla Beton</h1>
-        <p>Këto certifikime dhe aftësi dëshmojnë profesionalizmin tonë në fushën e ndërtimit dhe prodhimit të betonit cilësor.</p>
-    </div>
-
-    <!-- Seksioni 1: Siguria -->
-    <div class="section">
-        <h2>Siguria</h2>
-        <div class="cert-card">
-            <i class="fas fa-hard-hat"></i>
-            <div class="cert-card-content">
-                <h3>Siguria në Ndërtim</h3>
-                <p>Certifikim mbi praktikat e sigurisë, trajnim për mbrojtjen e punonjësve dhe respektimin e standardeve të industrisë.</p>
-            </div>
-        </div>
-        <div class="cert-card">
-            <i class="fas fa-shield-alt"></i>
-            <div class="cert-card-content">
-                <h3>Përkujdesi ndaj punonjësve</h3>
-                <p>Trajnime për përdorimin e PPE, procedurat e emergjencës dhe sigurinë në kantier.</p>
-            </div>
+        <div class="wrap">
+            <h1>Certifikimet tona</h1>
+            <p>Këto certifikime dhe aftësi dëshmojnë profesionalizmin tonë në ndërtim dhe në prodhimin e betonit cilësor.</p>
+            <nav class="jump" aria-label="Kategoritë">
+                <a href="#iso" class="main">Certifikime ISO</a>
+                <a href="#siguria">Siguria</a>
+                <a href="#prodhimi">Prodhimi &amp; Cilësia</a>
+                <a href="#logjistika">Logjistika &amp; Menaxhimi</a>
+                <a href="#ambienti">Qëndrueshmëria &amp; Ambienti</a>
+            </nav>
         </div>
     </div>
 
-    <!-- Seksioni 2: Prodhimi & Cilësia -->
-    <div class="section">
-        <h2>Prodhimi & Cilësia</h2>
-        <div class="cert-card">
-            <i class="fas fa-industry"></i>
-            <div class="cert-card-content">
-                <h3>Prodhimi i Betonit</h3>
-                <p>Trajnime mbi përgatitjen, përzierjen dhe transportin e betonit duke ruajtur cilësinë dhe qëndrueshmërinë.</p>
-            </div>
-        </div>
-        <div class="cert-card">
-            <i class="fas fa-vial"></i>
-            <div class="cert-card-content">
-                <h3>Kontrolli i Cilësisë</h3>
-                <p>Testime laboratorike të betonit dhe certifikime për të siguruar produkt të standardit më të lartë.</p>
-            </div>
-        </div>
-    </div>
+    <div class="wrap">
 
-    <!-- Seksioni 3: Logjistika & Menaxhimi -->
-    <div class="section">
-        <h2>Logjistika & Menaxhimi</h2>
-        <div class="cert-card">
-            <i class="fas fa-tractor"></i>
-            <div class="cert-card-content">
-                <h3>Transporti i Betonit</h3>
-                <p>Certifikime për koordinimin e flotës dhe dorëzimin në kohë të betonit.</p>
+        <!-- Certifikimi kryesor -->
+        <section class="iso" id="iso">
+            <div class="iso-card">
+                <div class="iso-badge">
+                    <svg aria-hidden="true"><use href="#ok"/></svg>
+                    <div>
+                        <strong>ISO 9001:2015</strong>
+                        <span>Menaxhimi i cilësisë</span>
+                    </div>
+                </div>
+                <div class="iso-text">
+                    <h2>Certifikime ISO</h2>
+                    <p>Jemi kompani e certifikuar me ISO 9001:2015 për menaxhimin e cilësisë.</p>
+                </div>
             </div>
-        </div>
-        <div class="cert-card">
-            <i class="fas fa-tasks"></i>
-            <div class="cert-card-content">
-                <h3>Menaxhimi i Projekteve</h3>
-                <p>Përdorim metodash profesionale për planifikimin, ndjekjen dhe finalizimin e projekteve ndërtimore me sukses.</p>
-            </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- Seksioni 4: Qëndrueshmëria & Ambienti -->
-    <div class="section">
-        <h2>Qëndrueshmëria & Ambienti</h2>
-        <div class="cert-card">
-            <i class="fas fa-leaf"></i>
-            <div class="cert-card-content">
-                <h3>Materiale Ekologjike</h3>
-                <p>Praktika për përdorimin e materialeve ekologjike dhe reduktimin e mbetjeve në prodhim.</p>
+        <section class="group" id="siguria">
+            <div class="group-head">
+                <h2>Siguria</h2>
+                <p>Mbrojtja e punonjësve dhe respektimi i standardeve në çdo kantier.</p>
             </div>
-        </div>
-    </div>
-<div style="text-align:center; margin:2rem 0;">
-    <a href="index.html" class="back-btn">Kthehu te Faqja Kryesore</a>
-</div>
+            <ul>
+                <li class="cert">
+                    <svg aria-hidden="true"><use href="#ok"/></svg>
+                    <div>
+                        <h3>Siguria në Ndërtim</h3>
+                        <p>Certifikim mbi praktikat e sigurisë, trajnim për mbrojtjen e punonjësve dhe respektimin e standardeve të industrisë.</p>
+                    </div>
+                </li>
+                <li class="cert">
+                    <svg aria-hidden="true"><use href="#ok"/></svg>
+                    <div>
+                        <h3>Përkujdesi ndaj punonjësve</h3>
+                        <p>Trajnime për përdorimin e pajisjeve mbrojtëse (PPE), procedurat e emergjencës dhe sigurinë në kantier.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
 
-</div>
+        <section class="group" id="prodhimi">
+            <div class="group-head">
+                <h2>Prodhimi &amp; Cilësia</h2>
+                <p>Nga përzierja deri te testimi i produktit të gatshëm.</p>
+            </div>
+            <ul>
+                <li class="cert">
+                    <svg aria-hidden="true"><use href="#ok"/></svg>
+                    <div>
+                        <h3>Prodhimi i Betonit</h3>
+                        <p>Trajnime mbi përgatitjen, përzierjen dhe transportin e betonit duke ruajtur cilësinë dhe qëndrueshmërinë.</p>
+                    </div>
+                </li>
+                <li class="cert">
+                    <svg aria-hidden="true"><use href="#ok"/></svg>
+                    <div>
+                        <h3>Kontrolli i Cilësisë</h3>
+                        <p>Testime laboratorike të betonit dhe certifikime për të siguruar produkt të standardit më të lartë.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="group" id="logjistika">
+            <div class="group-head">
+                <h2>Logjistika &amp; Menaxhimi</h2>
+                <p>Dorëzim në kohë dhe projekte të ndjekura nga fillimi në fund.</p>
+            </div>
+            <ul>
+                <li class="cert">
+                    <svg aria-hidden="true"><use href="#ok"/></svg>
+                    <div>
+                        <h3>Transporti i Betonit</h3>
+                        <p>Certifikime për koordinimin e flotës dhe dorëzimin në kohë të betonit.</p>
+                    </div>
+                </li>
+                <li class="cert">
+                    <svg aria-hidden="true"><use href="#ok"/></svg>
+                    <div>
+                        <h3>Menaxhimi i Projekteve</h3>
+                        <p>Përdorim metodash profesionale për planifikimin, ndjekjen dhe finalizimin e projekteve ndërtimore me sukses.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="group" id="ambienti">
+            <div class="group-head">
+                <h2>Qëndrueshmëria &amp; Ambienti</h2>
+                <p>Prodhim më i përgjegjshëm ndaj mjedisit.</p>
+            </div>
+            <ul>
+                <li class="cert">
+                    <svg aria-hidden="true"><use href="#ok"/></svg>
+                    <div>
+                        <h3>Materiale Ekologjike</h3>
+                        <p>Praktika për përdorimin e materialeve ekologjike dhe reduktimin e mbetjeve në prodhim.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <div class="docs">
+            <div>
+                <h2>Ju duhen dokumentet?</h2>
+                <p>Për kopje të certifikatave ose informacion shtesë, na shkruani te <a class="mail" href="mailto:bovillabeton@gmail.com">bovillabeton@gmail.com</a> ose na telefononi në <a class="mail" href="tel:+355682091999">+355 68 209 1999</a>.</p>
+            </div>
+            <a href="index.html" class="btn">Kthehu te Faqja Kryesore</a>
+        </div>
+
+    </div>
+</main>
 
 <footer>
-    &copy; 2025 Bovilla Beton | <a href="politikat.html">Politika e Privatësisë</a>
+    <div class="wrap">
+        <span>&copy; 2026 Bovilla Beton. Të gjitha të drejtat e rezervuara.</span>
+        <nav>
+            <a href="politika.html">Politika e Privatësisë</a>
+            <a href="termat.html">Termat &amp; Kushtet</a>
+            <a href="certifikimet.html">Certifikimet</a>
+        </nav>
+    </div>
 </footer>
 
 </body>
 </html>
-

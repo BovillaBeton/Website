@@ -687,97 +687,305 @@ ul {
     color: var(--muted-foreground);
 }
 
-.about-visual {
+/* ===== Markat e Betonit (About) ===== */
+.bb-specs {
     position: relative;
-    aspect-ratio: 1;
-}
-
-.visual-circle {
-    position: absolute;
-    inset: 2rem;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(230, 138, 0, 0.2) 0%, rgba(230, 138, 0, 0.05) 100%);
-    border: 1px solid rgba(230, 138, 0, 0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.visual-content {
-    text-align: center;
-}
-
-.visual-number {
-    font-family: 'Oswald', sans-serif;
-    font-size: 8rem;
-    font-weight: 700;
-    color: rgba(230, 138, 0, 0.2);
-    line-height: 1;
-}
-
-.visual-text {
-    font-family: 'Oswald', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--foreground);
-    margin-top: -1rem;
-}
-
-.visual-decoration-1 {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    width: 6rem;
-    height: 6rem;
-    background-color: var(--accent);
-    border-radius: 1rem;
-    transform: rotate(12deg);
-    opacity: 0.2;
-}
-
-.visual-decoration-2 {
-    position: absolute;
-    bottom: 1rem;
-    left: 1rem;
-    width: 4rem;
-    height: 4rem;
-    background-color: var(--foreground);
-    border-radius: 0.75rem;
-    transform: rotate(-12deg);
-    opacity: 0.1;
-}
-
-.floating-stat {
-    position: absolute;
-    background-color: var(--background);
-    border-radius: 0.75rem;
-    box-shadow: var(--shadow-lg);
-    padding: 1rem;
+    overflow: hidden;
+    width: 100%;
+    background-color: var(--secondary);
     border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.floating-stat-1 {
-    top: 4rem;
-    left: 0;
+.bb-specs:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
 }
 
-.floating-stat-2 {
-    bottom: 4rem;
+.bb-specs::after {
+    content: "";
+    position: absolute;
+    top: 0;
     right: 0;
+    width: 10rem;
+    height: 10rem;
+    background-color: rgba(230, 138, 0, 0.05);
+    border-radius: 50%;
+    transform: translate(40%, -40%);
+    transition: transform 0.5s ease;
+    pointer-events: none;
 }
 
-.floating-value {
+.bb-specs:hover::after {
+    transform: translate(40%, -40%) scale(1.5);
+}
+
+.bb-head {
+    position: relative;
+    margin-bottom: 1.25rem;
+}
+
+.bb-eyebrow {
+    display: inline-block;
+    padding: 0.375rem 1rem;
+    background-color: rgba(230, 138, 0, 0.1);
+    color: var(--accent);
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+}
+
+.bb-title {
     font-family: 'Oswald', sans-serif;
     font-size: 2rem;
     font-weight: 700;
-    color: var(--accent);
+    line-height: 1.1;
+    color: var(--foreground);
+    margin-bottom: 0.375rem;
 }
 
-.floating-label {
+.bb-sub {
     font-size: 0.875rem;
     color: var(--muted-foreground);
 }
 
+/* --- Kompjuter --- */
+.bb-list {
+    position: relative;
+    display: grid;
+    gap: 2px;
+}
+
+.bb-list li {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    transition: background-color 0.25s ease;
+}
+
+.bb-list li:hover {
+    background-color: rgba(230, 138, 0, 0.06);
+}
+
+.bb-list b {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    border-radius: 0.5rem;
+    background-color: rgba(230, 138, 0, 0.1);
+    color: var(--accent);
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 1.125rem;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.bb-list li:hover b {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+}
+
+.bb-list span {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--foreground);
+    margin-bottom: 0.4rem;
+}
+
+.bb-list i {
+    display: block;
+    height: 4px;
+    border-radius: 4px;
+    background-color: var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.bb-list i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: var(--w);
+    background: linear-gradient(90deg, var(--accent), #f5b041);
+    border-radius: 4px;
+    transform-origin: left;
+    animation: bbGrow 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@supports (animation-timeline: view()) {
+    .bb-list i::after {
+        animation-timeline: view();
+        animation-range: entry 10% entry 90%;
+    }
+}
+
+.bb-foot {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+}
+
+.bb-foot span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.875rem;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+}
+
+.bb-foot span::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent);
+}
+
+/* Versioni për telefon fshihet në kompjuter */
+.bb-mobile {
+    display: none;
+}
+
+@keyframes bbGrow {
+    from { transform: scaleX(0); }
+}
+
+@keyframes bbFade {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Telefon: vetëm markat, info del kur i shtyp --- */
+@media (max-width: 767px) {
+    .bb-specs {
+        padding: 1.5rem 1rem;
+    }
+
+    .bb-title {
+        font-size: 1.625rem;
+    }
+
+    .bb-list,
+    .bb-foot {
+        display: none;
+    }
+
+    .bb-mobile {
+        display: block;
+        position: relative;
+    }
+
+    .bb-r {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .bb-chips {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.5rem;
+    }
+
+    .bb-chips label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 44px;
+        border-radius: 0.5rem;
+        background-color: rgba(230, 138, 0, 0.1);
+        border: 1px solid rgba(230, 138, 0, 0.25);
+        color: var(--accent);
+        font-family: 'Oswald', sans-serif;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .bb-info {
+        margin-top: 1rem;
+        padding: 1rem;
+        background-color: var(--background);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        min-height: 4.5rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .bb-ph {
+        font-size: 0.875rem;
+        color: var(--muted-foreground);
+    }
+
+    .bb-i {
+        display: none;
+        align-items: center;
+        gap: 0.875rem;
+        animation: bbFade 0.25s ease;
+    }
+
+    .bb-i b {
+        font-family: 'Oswald', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--accent);
+    }
+
+    .bb-i span {
+        font-size: 0.9375rem;
+        color: var(--foreground);
+        line-height: 1.4;
+    }
+
+    .bb-mobile:has(.bb-r:checked) .bb-ph {
+        display: none;
+    }
+
+    #m150:checked ~ .bb-chips label[for="m150"],
+    #m200:checked ~ .bb-chips label[for="m200"],
+    #m250:checked ~ .bb-chips label[for="m250"],
+    #m300:checked ~ .bb-chips label[for="m300"],
+    #m350:checked ~ .bb-chips label[for="m350"],
+    #m400:checked ~ .bb-chips label[for="m400"],
+    #m450:checked ~ .bb-chips label[for="m450"],
+    #m500:checked ~ .bb-chips label[for="m500"] {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-foreground);
+    }
+
+    #m150:checked ~ .bb-info .bb-i150,
+    #m200:checked ~ .bb-info .bb-i200,
+    #m250:checked ~ .bb-info .bb-i250,
+    #m300:checked ~ .bb-info .bb-i300,
+    #m350:checked ~ .bb-info .bb-i350,
+    #m400:checked ~ .bb-info .bb-i400,
+    #m450:checked ~ .bb-info .bb-i450,
+    #m500:checked ~ .bb-info .bb-i500 {
+        display: flex;
+    }
+}
 /* ===== Services Section ===== */
 .services {
     padding: 6rem 0;
@@ -1953,4 +2161,36 @@ ul {
 .gallery-item.info-open .gallery-content {
     transform: translateY(0);
     opacity: 1;
+}
+
+/* ===== Kartat e veçorive në telefon: 2x2 ===== */
+@media (max-width: 767px) {
+    .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .feature-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.625rem;
+        padding: 0.875rem;
+    }
+
+    .feature-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .feature-title {
+        font-size: 1rem;
+        text-align: left;
+        margin-bottom: 0.25rem;
+    }
+
+    .feature-text {
+        font-size: 0.8125rem;
+        line-height: 1.45;
+        text-align: left;
+    }
 }

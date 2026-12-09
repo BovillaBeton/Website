@@ -1,172 +1,496 @@
-
 <!DOCTYPE html>
 <html lang="sq">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Politika e Privatësisë - Bovilla Beton</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo-transparent.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-    .back-btn {
+:root {
+    --background: #ffffff;
+    --foreground: #141414;
+    --secondary: #f5f5f5;
+    --primary: #1f1f1f;
+    --primary-foreground: #fafafa;
+    --muted-foreground: #737373;
+    --accent: #e68a00;
+    --border: #e0e0e0;
+    --radius: 0.5rem;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--secondary);
+    color: var(--foreground);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ===== Header ===== */
+.top {
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+}
+
+.top .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 5rem;
+}
+
+.top img {
+    height: 56px;
+    width: auto;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+    transition: color 0.2s ease;
+}
+
+.back-link:hover { color: var(--accent); }
+
+/* ===== Titulli ===== */
+.page-hero {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    padding: 3.5rem 0 3.25rem;
+}
+
+.page-hero .tag {
     display: inline-block;
+    padding: 0.3rem 0.875rem;
+    background: rgba(230, 138, 0, 0.15);
+    border: 1px solid rgba(230, 138, 0, 0.3);
+    border-radius: 9999px;
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+}
+
+.page-hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.875rem;
+}
+
+.page-hero p {
+    max-width: 40rem;
+    color: rgba(250, 250, 250, 0.7);
+    font-size: 1.0625rem;
+}
+
+.page-hero .updated {
+    margin-top: 1.5rem;
+    font-size: 0.8125rem;
+    color: rgba(250, 250, 250, 0.5);
+}
+
+/* ===== Layout ===== */
+.layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 3rem;
+    padding: 3rem 0 4rem;
+    align-items: start;
+}
+
+/* Tabela e përmbajtjes */
+.toc {
+    position: sticky;
+    top: 1.5rem;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+}
+
+.toc h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    margin-bottom: 0.75rem;
+}
+
+.toc a {
+    display: block;
+    padding: 0.4rem 0.625rem;
+    margin: 0 -0.625rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.toc a:hover {
+    background: rgba(230, 138, 0, 0.08);
+    color: var(--accent);
+}
+
+/* ===== Përmbajtja ===== */
+.doc {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 0.5rem 2.5rem;
+    counter-reset: sec;
+}
+
+.doc section {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 1.5rem;
+    counter-increment: sec;
+}
+
+.doc section:last-of-type { border-bottom: 0; }
+
+.doc h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.875rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.doc h2::before {
+    content: counter(sec, decimal-leading-zero);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.doc p {
+    color: #525252;
+    font-size: 0.9375rem;
+    margin-bottom: 0.875rem;
+}
+
+.doc p:last-child { margin-bottom: 0; }
+
+.doc ul {
+    margin: 0.25rem 0 0.875rem;
+}
+
+.doc li {
+    position: relative;
+    padding-left: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #525252;
+    font-size: 0.9375rem;
+}
+
+.doc li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.doc strong { color: var(--foreground); font-weight: 600; }
+
+.doc a.inline {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.doc a.inline:hover { text-decoration: underline; }
+
+/* Kutia e kontaktit */
+.contact-box {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.contact-box div {
+    padding: 1rem;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+}
+
+.contact-box small {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    margin-bottom: 0.25rem;
+}
+
+.contact-box span {
+    font-size: 0.875rem;
+    color: var(--foreground);
+    overflow-wrap: anywhere;
+}
+
+/* Butoni */
+.actions {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     padding: 0.75rem 1.5rem;
     background: var(--accent);
     color: #fff;
-    font-weight: 600;
+    font-size: 0.875rem;
+    font-weight: 500;
     border-radius: var(--radius);
-    text-decoration: none;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-}
-.back-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    box-shadow: 0 4px 20px -4px rgba(230, 138, 0, 0.4);
+    transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-:root {
-    --bg-wave: #f8f9fa;
-    --accent: #e68a00;
-    --card-bg: #fff;
-    --text-color: #141414;
-    --border: #ddd;
-    --radius: 1rem;
-    --shadow: 0 10px 25px rgba(0,0,0,0.08);
+.btn:hover { opacity: 0.92; transform: translateY(-2px); }
+
+/* ===== Footer ===== */
+footer {
+    background: var(--primary);
+    color: rgba(250, 250, 250, 0.6);
+    font-size: 0.8125rem;
 }
 
-/* ===== Base ===== */
-body { margin:0; font-family:'Inter',sans-serif; background: var(--bg-wave); color: var(--text-color); line-height:1.6;}
-.container { max-width: 1100px; margin:0 auto; padding:2rem 1rem; }
-
-/* ===== Hero ===== */
-.hero { text-align:center; margin-bottom:3rem; position:relative; }
-.hero::before {
-    content:'';
-    position:absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(120deg,#fff 50%, #f3f3f3 50%); z-index:-1; clip-path: ellipse(150% 100% at 50% 0%);
-}
-.hero h1 { font-family:'Oswald',sans-serif; font-size:3rem; color:var(--accent); margin-bottom:0.5rem; }
-.hero p { font-size:1.2rem; color:#555; }
-
-/* ===== Sections ===== */
-.section {
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding:2rem;
-    margin-bottom:2rem;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    display:flex; flex-direction:column;
-}
-.section:hover { transform: translateY(-5px); box-shadow:0 15px 35px rgba(0,0,0,0.12); }
-.section h2 {
-    font-family:'Oswald',sans-serif;
-    font-size:1.8rem;
-    font-weight:600;
-    color:var(--text-color);
-    margin-bottom:1rem;
-    display:flex; align-items:center;
-}
-.section h2::before {
-    content:"\1F512"; /* lock icon */
-    margin-right:0.75rem;
-    font-size:1.5rem;
-    color:var(--accent);
-}
-.section p, .section ul { font-size:1rem; color:#555; }
-.section ul { padding-left:1.5rem; }
-.section ul li { margin-bottom:0.5rem; position:relative; }
-.section ul li::before {
-    content: '•';
-    color: var(--accent);
-    position: absolute;
-    left: -1.2rem;
-    top: 0;
+footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
 }
 
-/* ===== Accordion ===== */
-.accordion { margin-top:1rem; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border);}
-.accordion-item { border-bottom:1px solid var(--border);}
-.accordion-header { background:#f0f0f0; padding:1rem; cursor:pointer; font-weight:600; display:flex; justify-content:space-between; align-items:center;}
-.accordion-content { max-height:0; overflow:hidden; transition:max-height 0.3s ease; background:#fff; padding:0 1rem;}
-.accordion-content p { padding:1rem 0; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+footer a { color: rgba(250, 250, 250, 0.75); transition: color 0.2s ease; }
+footer a:hover { color: var(--accent); }
 
-/* Footer */
-footer { text-align:center; padding:2rem 1rem; color:#777; font-size:0.875rem; border-top:1px solid var(--border);}
-footer a { color:var(--accent); text-decoration:none;}
-footer a:hover { text-decoration:underline;}
+/* ===== Telefon ===== */
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding: 1.25rem 0 2rem;
+    }
 
-/* Responsive */
-@media(max-width:600px){ .hero h1{ font-size:2.25rem;} .section{padding:1.5rem;} }
+    /* Në telefon tabela e përmbajtjes nuk nevojitet */
+    .toc { display: none; }
+
+    .doc { padding: 0.25rem 1.25rem; }
+    .contact-box { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .wrap { padding: 0 1rem; }
+
+    .top .wrap { height: 4rem; }
+    .top img { height: 42px; }
+    .back-link { font-size: 0.8125rem; }
+
+    .page-hero { padding: 2rem 0 1.75rem; }
+    .page-hero .tag { margin-bottom: 1rem; }
+    .page-hero h1 { font-size: 1.875rem; margin-bottom: 0.625rem; }
+    .page-hero p { font-size: 0.9375rem; }
+    .page-hero .updated { margin-top: 1.125rem; }
+
+    .doc { padding: 0 1.125rem; border-radius: 0.625rem; }
+    .doc section { padding: 1.5rem 0; }
+    .doc h2 { font-size: 1.25rem; gap: 0.625rem; margin-bottom: 0.75rem; }
+    .doc h2::before { font-size: 0.8125rem; }
+    .doc p, .doc li { font-size: 0.9rem; line-height: 1.65; }
+
+    .contact-box { gap: 0.625rem; }
+    .contact-box div { padding: 0.875rem; }
+
+    .actions { margin-top: 1.5rem; }
+    .actions .btn { width: 100%; justify-content: center; }
+
+    footer .wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.875rem;
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .toc a { transition: none; }
+}
 </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="hero">
+<header class="top">
+    <div class="wrap">
+        <a href="index.html"><img src="logo-transparent.png" alt="Bovilla Beton"></a>
+        <a href="index.html" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Kthehu te faqja kryesore</span>
+        </a>
+    </div>
+</header>
+
+<div class="page-hero">
+    <div class="wrap">
+        <span class="tag">Dokument ligjor</span>
         <h1>Politika e Privatësisë</h1>
-        <p>Si mbledhim dhe përdorim të dhënat tuaja personale për një eksperiencë të sigurt në Bovilla Beton.</p>
+        <p>Si mbledhim, përdorim dhe mbrojmë të dhënat tuaja personale kur vizitoni faqen tonë ose na kontaktoni.</p>
+        <div class="updated">Përditësuar së fundi: Dhjetor 2026</div>
     </div>
-
-    <div class="section">
-        <h2>Të Dhënat që Mbledhim</h2>
-        <ul>
-            <li>Emri dhe mbiemri</li>
-            <li>Email dhe kontakt</li>
-            <li>Informacione përdorimi shërbimesh</li>
-            <li>IP dhe informacion pajisjeje</li>
-            <li>Të dhëna pagese (nëse aplikohet)</li>
-        </ul>
-    </div>
-
-    <div class="section">
-        <h2>Si i Përdorim Të Dhënat</h2>
-        <div class="accordion">
-            <div class="accordion-item">
-                <div class="accordion-header">Për përmirësim shërbimesh</div>
-                <div class="accordion-content"><p>Të dhënat përdoren për të optimizuar shërbimet dhe eksperiencën tuaj në Bovilla Beton.</p></div>
-            </div>
-            <div class="accordion-item">
-                <div class="accordion-header">Për komunikime të rëndësishme</div>
-                <div class="accordion-content"><p>Informacione rreth ndryshimeve ose njoftimeve të rëndësishme.</p></div>
-            </div>
-            <div class="accordion-item">
-                <div class="accordion-header">Për siguri dhe ligj</div>
-                <div class="accordion-content"><p>Të dhënat përdoren për respektimin e ligjeve dhe mbrojtjen kundër abuzimeve.</p></div>
-            </div>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>Siguria e të Dhënave</h2>
-        <p>Të gjitha të dhënat ruhen në mënyrë të sigurt me protokolle të avancuara sigurie.</p>
-    </div>
-
-    <div class="section">
-        <h2>Cookies & Tracking</h2>
-        <p>Përdorim cookies për të përmirësuar përvojën dhe për të analizuar trafikun në faqen tonë.</p>
-    </div>
-    <div style="text-align:center; margin:2rem 0;">
-    <a href="index.html" class="back-btn">Kthehu te Faqja Kryesore</a>
 </div>
 
+<div class="wrap">
+    <div class="layout">
+
+        <aside class="toc">
+            <h2>Përmbajtja</h2>
+            <nav>
+                <a href="#hyrje">Hyrje</a>
+                <a href="#te-dhenat">Të dhënat që mbledhim</a>
+                <a href="#perdorimi">Si i përdorim</a>
+                <a href="#ndarja">Ndarja me palë të treta</a>
+                <a href="#cookies">Cookies</a>
+                <a href="#siguria">Ruajtja dhe siguria</a>
+                <a href="#te-drejtat">Të drejtat tuaja</a>
+                <a href="#kontakt">Kontakt</a>
+            </nav>
+        </aside>
+
+        <main class="doc">
+
+            <section id="hyrje">
+                <h2>Hyrje</h2>
+                <p>Bovilla Beton respekton privatësinë tuaj. Kjo politikë shpjegon çfarë të dhënash personale mbledhim nëpërmjet faqes sonë, për çfarë qëllimi i përdorim dhe cilat janë të drejtat tuaja. Duke përdorur faqen, ju pranoni praktikat e përshkruara këtu.</p>
+            </section>
+
+            <section id="te-dhenat">
+                <h2>Të dhënat që mbledhim</h2>
+                <p>Të dhënat që na jepni vetë nëpërmjet formularit të kontaktit ose me telefon e email:</p>
+                <ul>
+                    <li>Emri dhe mbiemri</li>
+                    <li>Adresa e email-it</li>
+                    <li>Numri i telefonit (opsional)</li>
+                    <li>Subjekti dhe përmbajtja e mesazhit tuaj</li>
+                </ul>
+                <p>Si çdo faqe interneti, serverët e hostimit dhe shërbimet që përdorim mund të regjistrojnë automatikisht të dhëna teknike si adresa IP, lloji i shfletuesit dhe koha e vizitës.</p>
+            </section>
+
+            <section id="perdorimi">
+                <h2>Si i përdorim të dhënat</h2>
+                <p>Të dhënat tuaja përdoren vetëm për qëllime të përcaktuara qartë:</p>
+                <ul>
+                    <li>Për t'iu përgjigjur pyetjeve dhe kërkesave tuaja</li>
+                    <li>Për t'ju dërguar ofertën ose informacionin që keni kërkuar</li>
+                    <li>Për të përmirësuar faqen dhe shërbimet tona</li>
+                    <li>Për të përmbushur detyrimet ligjore dhe për të parandaluar abuzimet</li>
+                </ul>
+                <p>Nuk i përdorim të dhënat tuaja për reklama të padëshiruara dhe nuk i shesim te askush.</p>
+            </section>
+
+            <section id="ndarja">
+                <h2>Ndarja me palë të treta</h2>
+                <p>Të dhënat tuaja ndahen vetëm me shërbimet që janë të domosdoshme për funksionimin e faqes:</p>
+                <ul>
+                    <li><strong>Formspree</strong>, që përpunon formularin e kontaktit dhe na e përcjell mesazhin tuaj me email</li>
+                    <li><strong>Google Fonts</strong>, që ofron shkronjat e faqes dhe mund të marrë adresën tuaj IP</li>
+                </ul>
+                <p>Mund t'i ndajmë të dhëna edhe me autoritetet kompetente, nëse kërkohet nga ligji.</p>
+            </section>
+
+            <section id="cookies">
+                <h2>Cookies</h2>
+                <p>Faqja jonë përdor vetëm teknologjitë e nevojshme për funksionimin e saj. Nuk përdorim cookies për reklamim ose profilizim të vizitorëve. Shfletuesi juaj ju lejon t'i fshini ose t'i bllokoni cookies në çdo kohë nga cilësimet.</p>
+            </section>
+
+            <section id="siguria">
+                <h2>Ruajtja dhe siguria</h2>
+                <p>Të dhënat ruhen vetëm për aq kohë sa është e nevojshme për qëllimin për të cilin u mblodhën, ose sa kërkohet nga ligji. Marrim masa të arsyeshme teknike dhe organizative për t'i mbrojtur nga qasja e paautorizuar, humbja ose keqpërdorimi.</p>
+            </section>
+
+            <section id="te-drejtat">
+                <h2>Të drejtat tuaja</h2>
+                <p>Sipas legjislacionit në fuqi në Republikën e Shqipërisë për mbrojtjen e të dhënave personale, ju keni të drejtë:</p>
+                <ul>
+                    <li>Të kërkoni qasje në të dhënat që mbajmë për ju</li>
+                    <li>Të kërkoni korrigjimin e të dhënave të pasakta</li>
+                    <li>Të kërkoni fshirjen e të dhënave tuaja</li>
+                    <li>Të kundërshtoni përpunimin e tyre</li>
+                </ul>
+                <p>Për të ushtruar këto të drejta, na kontaktoni në adresat më poshtë dhe do t'ju përgjigjemi sa më shpejt të jetë e mundur.</p>
+            </section>
+
+            <section id="kontakt">
+                <h2>Kontakt</h2>
+                <p>Për çdo pyetje rreth kësaj politike ose rreth të dhënave tuaja:</p>
+                <div class="contact-box">
+                    <div><small>Email</small><span><a class="inline" href="mailto:bovillabeton@gmail.com">bovillabeton@gmail.com</a></span></div>
+                    <div><small>Telefon</small><span><a class="inline" href="tel:+355682091999">+355 68 209 1999</a></span></div>
+                    <div><small>Adresa</small><span>Cerkeze-Morine, Zallherr, Tiranë</span></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div class="actions" style="padding-bottom:3rem;">
+        <a href="index.html" class="btn">Kthehu te Faqja Kryesore</a>
+    </div>
 </div>
 
 <footer>
-    &copy; 2025 Bovilla Beton | <a href="politika.html">Politika e Privatësisë</a> | <a href="termat.html">Termat & Kushtet</a> | <a href="certifikimet.html">Certifikimet</a>
+    <div class="wrap">
+        <span>&copy; 2026 Bovilla Beton. Të gjitha të drejtat e rezervuara.</span>
+        <nav>
+            <a href="politika.html">Politika e Privatësisë</a>
+            <a href="termat.html">Termat &amp; Kushtet</a>
+            <a href="certifikimet.html">Certifikimet</a>
+        </nav>
+    </div>
 </footer>
-
-<script>
-const accordions = document.querySelectorAll('.accordion-header');
-accordions.forEach(header=>{
-    header.addEventListener('click',()=>{
-        const content = header.nextElementSibling;
-        content.style.maxHeight = content.style.maxHeight? null : content.scrollHeight+"px";
-        header.classList.toggle('active');
-    });
-});
-</script>
 
 </body>
 </html>
-
-
-
