@@ -764,7 +764,7 @@ ul {
 
 .bb-list li {
     display: grid;
-    grid-template-columns: 60px 1fr;
+    grid-template-columns: 76px 1fr;
     align-items: center;
     gap: 1rem;
     padding: 0.5rem 0.75rem;
@@ -778,16 +778,28 @@ ul {
 
 .bb-list b {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 40px;
+    gap: 0.05rem;
+    min-height: 48px;
+    padding: 0.3rem 0;
     border-radius: 0.5rem;
     background-color: rgba(230, 138, 0, 0.1);
     color: var(--accent);
     font-family: 'Oswald', sans-serif;
     font-weight: 600;
     font-size: 1.125rem;
+    line-height: 1.1;
     transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.bb-list b small {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+    opacity: 0.85;
 }
 
 .bb-list li:hover b {
@@ -798,6 +810,7 @@ ul {
 .bb-list span {
     display: block;
     font-size: 0.9375rem;
+    line-height: 1.45;
     color: var(--foreground);
     margin-bottom: 0.4rem;
 }
@@ -901,15 +914,17 @@ ul {
 
     .bb-chips {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 0.5rem;
     }
 
     .bb-chips label {
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        height: 44px;
+        gap: 0.05rem;
+        min-height: 54px;
         border-radius: 0.5rem;
         background-color: rgba(230, 138, 0, 0.1);
         border: 1px solid rgba(230, 138, 0, 0.25);
@@ -917,9 +932,17 @@ ul {
         font-family: 'Oswald', sans-serif;
         font-weight: 600;
         font-size: 1rem;
+        line-height: 1.1;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
         transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .bb-chips label small {
+        font-family: 'Inter', sans-serif;
+        font-weight: 300;
+        font-size: 0.6875rem;
+        opacity: 0.85;
     }
 
     .bb-info {
@@ -958,6 +981,14 @@ ul {
         line-height: 1.4;
     }
 
+    .bb-i span small {
+        display: block;
+        margin-bottom: 0.125rem;
+        font-weight: 300;
+        font-size: 0.75rem;
+        color: var(--muted-foreground);
+    }
+
     .bb-mobile:has(.bb-r:checked) .bb-ph {
         display: none;
     }
@@ -966,10 +997,11 @@ ul {
     #m200:checked ~ .bb-chips label[for="m200"],
     #m250:checked ~ .bb-chips label[for="m250"],
     #m300:checked ~ .bb-chips label[for="m300"],
-    #m350:checked ~ .bb-chips label[for="m350"],
+    #m370:checked ~ .bb-chips label[for="m370"],
     #m400:checked ~ .bb-chips label[for="m400"],
     #m450:checked ~ .bb-chips label[for="m450"],
-    #m500:checked ~ .bb-chips label[for="m500"] {
+    #m500:checked ~ .bb-chips label[for="m500"],
+    #m600:checked ~ .bb-chips label[for="m600"] {
         background-color: var(--accent);
         border-color: var(--accent);
         color: var(--accent-foreground);
@@ -979,10 +1011,11 @@ ul {
     #m200:checked ~ .bb-info .bb-i200,
     #m250:checked ~ .bb-info .bb-i250,
     #m300:checked ~ .bb-info .bb-i300,
-    #m350:checked ~ .bb-info .bb-i350,
+    #m370:checked ~ .bb-info .bb-i370,
     #m400:checked ~ .bb-info .bb-i400,
     #m450:checked ~ .bb-info .bb-i450,
-    #m500:checked ~ .bb-info .bb-i500 {
+    #m500:checked ~ .bb-info .bb-i500,
+    #m600:checked ~ .bb-info .bb-i600 {
         display: flex;
     }
 }
@@ -2192,5 +2225,34 @@ ul {
         font-size: 0.8125rem;
         line-height: 1.45;
         text-align: left;
+    }
+}
+/* Rreth Nesh: përmbajtja majtas, Markat e Betonit djathtas */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+    align-items: start;
+}
+
+.about-grid > .about-content {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.about-grid > .bb-specs {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+@media (max-width: 1023px) {
+    .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-grid > .about-content,
+    .about-grid > .bb-specs {
+        grid-column: 1;
+        grid-row: auto;
     }
 }
