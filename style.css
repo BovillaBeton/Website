@@ -2194,22 +2194,3 @@ ul {
         text-align: left;
     }
 }
-/* Email për laptop */
-.email-desktop {
-    display: inline-flex;
-}
-
-/* Email për telefon */
-.email-mobile {
-    display: none !important;
-}
-
-@media (max-width: 767px) {
-    .email-desktop {
-        display: none !important;
-    }
-
-    .email-mobile {
-        display: inline-flex !important;
-    }
-}

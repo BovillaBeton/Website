@@ -420,3 +420,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+// ===== Responsive Email Link =====
+const emailLink = document.getElementById('emailLink');
+
+if (emailLink) {
+    const emailQuery = window.matchMedia('(max-width: 767px)');
+
+    function updateEmailLink() {
+        if (emailQuery.matches) {
+            // Phone: open the default email app
+            emailLink.href = 'mailto:bovillabeton@gmail.com';
+            emailLink.removeAttribute('target');
+            emailLink.removeAttribute('rel');
+        } else {
+            // Laptop: open Gmail in browser
+            emailLink.href =
+                'https://mail.google.com/mail/?view=cm&fs=1&to=bovillabeton@gmail.com';
+
+            emailLink.target = '_blank';
+            emailLink.rel = 'noopener noreferrer';
+        }
+    }
+
+    updateEmailLink();
+    emailQuery.addEventListener('change', updateEmailLink);
+}
