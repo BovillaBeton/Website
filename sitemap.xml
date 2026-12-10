@@ -1,92 +1,94 @@
-      <image:title>Makineri betoni 4 — Bovilla Beton</image:title>
-      <image:caption>Makineri dhe pajisje të përdorura në shërbimet e betonit</image:caption>
+<?xml version='1.0' encoding='UTF-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- Main website: one-page homepage -->
+  <url>
+    <loc>https://bovillabeton.github.io/Website/</loc>
+    <image:image>
+      <image:loc>https://bovillabeton.github.io/Website/logo-transparent.png</image:loc>
+    </image:image>
+    <!-- Gallery: architecture projects -->
+    <image:image>
+      <image:loc>https://bovillabeton.github.io/Website/images/pallat1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bovillabeton.github.io/Website/images/pallat2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bovillabeton.github.io/Website/images/pallat3.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bovillabeton.github.io/Website/images/pallat4.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bovillabeton.github.io/Website/images/pallat5.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bovillabeton.github.io/Website/images/pallat6.png</image:loc>
+    </image:image>
+    <!-- Gallery: machinery -->
+    <image:image>
+      <image:loc>https://bovillabeton.github.io/Website/images/makinerite1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bovillabeton.github.io/Website/images/makinerite2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bovillabeton.github.io/Website/images/makinerite3.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bovillabeton.github.io/Website/images/makinerite4.png</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/images/makinerite5.png</image:loc>
-      <image:title>Makineri betoni 5 — Bovilla Beton</image:title>
-      <image:caption>Makineri dhe pajisje të përdorura në shërbimet e betonit</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/images/makinerite6.png</image:loc>
-      <image:title>Makineri betoni 6 — Bovilla Beton</image:title>
-      <image:caption>Makineri dhe pajisje të përdorura në shërbimet e betonit</image:caption>
     </image:image>
-
     <!-- Gallery: concrete pump services -->
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/images/pompe1.png</image:loc>
-      <image:title>Shërbim pompe betoni 1 — Bovilla Beton</image:title>
-      <image:caption>Shërbim pompimi betoni për projekte ndërtimi</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/images/pompe2.png</image:loc>
-      <image:title>Shërbim pompe betoni 2 — Bovilla Beton</image:title>
-      <image:caption>Shërbim pompimi betoni për projekte ndërtimi</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/images/pompe3.png</image:loc>
-      <image:title>Shërbim pompe betoni 3 — Bovilla Beton</image:title>
-      <image:caption>Shërbim pompimi betoni për projekte ndërtimi</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/images/pompe4.png</image:loc>
-      <image:title>Shërbim pompe betoni 4 — Bovilla Beton</image:title>
-      <image:caption>Shërbim pompimi betoni për projekte ndërtimi</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/images/pompe5.png</image:loc>
-      <image:title>Shërbim pompe betoni 5 — Bovilla Beton</image:title>
-      <image:caption>Shërbim pompimi betoni për projekte ndërtimi</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/images/pompe6.png</image:loc>
-      <image:title>Shërbim pompe betoni 6 — Bovilla Beton</image:title>
-      <image:caption>Shërbim pompimi betoni për projekte ndërtimi</image:caption>
     </image:image>
-
     <!-- Partner logos: each unique image is listed once -->
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/partners/RH-Liqeni.png</image:loc>
-      <image:title>Partner — RH Liqeni</image:title>
-      <image:caption>Partner i paraqitur në faqen e Bovilla Beton</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/partners/partner2.jpg</image:loc>
-      <image:title>Partner 2 — Bovilla Beton</image:title>
-      <image:caption>Logo e partnerit të paraqitur në faqen e Bovilla Beton</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/partners/partner3.png</image:loc>
-      <image:title>Partner 3 — Bovilla Beton</image:title>
-      <image:caption>Logo e partnerit të paraqitur në faqen e Bovilla Beton</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/partners/partner4.jpg</image:loc>
-      <image:title>Partner 4 — Bovilla Beton</image:title>
-      <image:caption>Logo e partnerit të paraqitur në faqen e Bovilla Beton</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/partners/partner5.jpg</image:loc>
-      <image:title>Partner 5 — Bovilla Beton</image:title>
-      <image:caption>Logo e partnerit të paraqitur në faqen e Bovilla Beton</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/partners/partner6.png</image:loc>
-      <image:title>Partner 6 — Bovilla Beton</image:title>
-      <image:caption>Logo e partnerit të paraqitur në faqen e Bovilla Beton</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/partners/partner7.png</image:loc>
-      <image:title>Partner 7 — Bovilla Beton</image:title>
-      <image:caption>Logo e partnerit të paraqitur në faqen e Bovilla Beton</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bovillabeton.github.io/Website/partners/partner8.png</image:loc>
-      <image:title>Partner 8 — Bovilla Beton</image:title>
-      <image:caption>Logo e partnerit të paraqitur në faqen e Bovilla Beton</image:caption>
     </image:image>
   </url>
-
   <!-- Standalone indexable pages -->
   <url>
     <loc>https://bovillabeton.github.io/Website/certifikimet.html</loc>
